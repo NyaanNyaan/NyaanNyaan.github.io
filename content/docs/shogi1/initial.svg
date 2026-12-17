@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 238 242" width="714" height="726" lang="ja" role="img" aria-labelledby="title desc">
+  <title id="title">詰将棋　初形</title>
+  <desc id="desc">９五玉、４九王。攻方持駒なし、玉方持駒は歩二。</desc>
+  <rect width="238" height="242" fill="#fffddd"/>
+  <g fill="none" stroke="#211b11">
+    <rect x="8" y="9" width="198" height="225" stroke-width="1.6"/>
+    <path stroke-width=".94" d="M30 9v225M8 34h198M52 9v225M8 59h198M74 9v225M8 84h198M96 9v225M8 109h198M118 9v225M8 134h198M140 9v225M8 159h198M162 9v225M8 184h198M184 9v225M8 209h198"/>
+  </g>
+  <g fill="#191710" font-family="'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif CJK JP', 'Noto Serif JP', 'MS Mincho', serif" text-anchor="middle" font-size="18.3" font-weight="600">
+    <text x="41" y="21.5" dy=".36em" transform="rotate(180 41 21.5)">歩</text>
+    <text x="63" y="21.5" dy=".36em" transform="rotate(180 63 21.5)">歩</text>
+    <text x="151" y="21.5" dy=".36em" transform="rotate(180 151 21.5)">飛</text>
+    <text x="195" y="21.5" dy=".36em">角</text>
+    <text x="41" y="46.5" dy=".36em" transform="rotate(180 41 46.5)">金</text>
+    <text x="63" y="46.5" dy=".36em">銀</text>
+    <text x="107" y="46.5" dy=".36em">歩</text>
+    <text x="173" y="46.5" dy=".36em" transform="rotate(180 173 46.5)">金</text>
+    <text x="41" y="71.5" dy=".36em" transform="rotate(180 41 71.5)">と</text>
+    <text x="63" y="71.5" dy=".36em">龍</text>
+    <text x="173" y="71.5" dy=".36em" transform="rotate(180 173 71.5)">と</text>
+    <text x="19" y="96.5" dy=".36em" transform="rotate(180 19 96.5)">歩</text>
+    <text x="41" y="96.5" dy=".36em" transform="rotate(180 41 96.5)">と</text>
+    <text x="63" y="96.5" dy=".36em">と</text>
+    <text x="195" y="96.5" dy=".36em" transform="rotate(180 195 96.5)">香</text>
+    <text x="19" y="121.5" dy=".36em" transform="rotate(180 19 121.5)">玉</text>
+    <text x="41" y="121.5" dy=".36em" transform="rotate(180 41 121.5)">角</text>
+    <text x="63" y="121.5" dy=".36em">と</text>
+    <text x="85" y="121.5" dy=".36em" transform="rotate(180 85 121.5)">歩</text>
+    <text x="107" y="121.5" dy=".36em" transform="rotate(180 107 121.5)">歩</text>
+    <text x="129" y="121.5" dy=".36em" transform="rotate(180 129 121.5)">歩</text>
+    <text x="195" y="121.5" dy=".36em">歩</text>
+    <text x="63" y="146.5" dy=".36em">香</text>
+    <text x="107" y="146.5" dy=".36em" transform="rotate(180 107 146.5)">香</text>
+    <text x="195" y="146.5" dy=".36em" transform="rotate(180 195 146.5)">銀</text>
+    <text x="19" y="171.5" dy=".36em" transform="rotate(180 19 171.5)">杏</text>
+    <text x="41" y="171.5" dy=".36em">歩</text>
+    <text x="85" y="171.5" dy=".36em">銀</text>
+    <text x="129" y="171.5" dy=".36em">桂</text>
+    <text x="151" y="171.5" dy=".36em" transform="rotate(180 151 171.5)">銀</text>
+    <text x="195" y="171.5" dy=".36em">桂</text>
+    <text x="19" y="196.5" dy=".36em">金</text>
+    <text x="41" y="196.5" dy=".36em" transform="rotate(180 41 196.5)">金</text>
+    <text x="85" y="196.5" dy=".36em">桂</text>
+    <text x="107" y="196.5" dy=".36em">桂</text>
+    <text x="19" y="221.5" dy=".36em">と</text>
+    <text x="63" y="221.5" dy=".36em">歩</text>
+    <text x="129" y="221.5" dy=".36em">王</text>
+    <g font-size="15">
+      <text x="222" y="176">持</text>
+      <text x="222" y="193">駒</text>
+      <text x="222" y="210">な</text>
+      <text x="222" y="227">し</text>
+    </g>
+  </g>
+</svg>
