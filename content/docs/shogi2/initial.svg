@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 238 242" width="714" height="726" lang="ja" role="img" aria-labelledby="title desc">
+  <title id="title">詰将棋　初形</title>
+  <desc id="desc">玉方は１六玉。攻方の持駒は角二、金三、銀二、歩四。玉方の持駒は残り全部。</desc>
+  <rect width="238" height="242" fill="#fffddd"/>
+  <g fill="none" stroke="#211b11">
+    <rect x="8" y="9" width="198" height="225" stroke-width="1.6"/>
+    <path stroke-width=".94" d="M30 9v225M8 34h198M52 9v225M8 59h198M74 9v225M8 84h198M96 9v225M8 109h198M118 9v225M8 134h198M140 9v225M8 159h198M162 9v225M8 184h198M184 9v225M8 209h198"/>
+  </g>
+  <g fill="#191710" font-family="'Yu Mincho', 'Hiragino Mincho ProN', 'Noto Serif CJK JP', 'Noto Serif JP', 'MS Mincho', serif" text-anchor="middle" font-size="18.3" font-weight="600">
+    <text x="195" y="146.5" dy=".36em" transform="rotate(180 195 146.5)">玉</text>
+    <g font-size="15.5">
+      <text x="222" y="99">角</text>
+      <text x="222" y="117">二</text>
+      <text x="222" y="135">金</text>
+      <text x="222" y="153">三</text>
+      <text x="222" y="171">銀</text>
+      <text x="222" y="189">二</text>
+      <text x="222" y="207">歩</text>
+      <text x="222" y="225">四</text>
+    </g>
+  </g>
+</svg>

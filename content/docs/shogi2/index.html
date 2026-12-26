@@ -1,0 +1,497 @@
+---
+title: "裸玉"
+layout: standalone
+summary: "園城寺怜による2026年12月26日発表の裸玉。初形図、棋譜再生。"
+date: 2026-12-26T00:00:00+09:00
+lastmod: 2026-12-26T00:00:00+09:00
+draft: false
+menu:
+  docs:
+    parent: "shogi"
+weight: 999
+---
+
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>裸玉｜園城寺怜</title>
+<meta name="description" content="園城寺怜、2026年12月26日発表。16玉、持駒は角二金三銀二歩四。裸玉の初形図、棋譜再生と主な変化・紛れ。">
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #202422;
+    --note: #576163;
+    --blue: #204e6a;
+    --line: #d4d9d7;
+    --mincho: "Yu Mincho", YuMincho, "Hiragino Mincho ProN", "Noto Serif CJK JP", "Noto Serif JP", "MS PMincho", serif;
+  }
+  * { box-sizing: border-box }
+  body {
+    margin: 0;
+    background: #fff;
+    color: var(--ink);
+    font: 16px/1.8 "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, "Noto Sans JP", Meiryo, sans-serif;
+    line-break: strict;
+  }
+  main { max-width: 38rem; width: calc(100% - 2rem); margin: 0 auto 4rem }
+  h1, h2, p { margin: 0 }
+  h1, h2 { font-family: var(--mincho); font-weight: 700 }
+  a { color: var(--blue); text-underline-offset: .21em; text-decoration-thickness: 1px }
+  a:hover { color: #8e3415 }
+  button, select, input { color: inherit; font: inherit; cursor: pointer; margin: 0 }
+  button, select { touch-action: manipulation }
+  :focus-visible { outline: 2px solid #1a649b; outline-offset: 3px }
+  [hidden] { display: none !important }
+  .sr {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+
+  .intro { padding-top: 1.65rem; line-height: 1.95 }
+  .keep { white-space: nowrap }
+
+  /* 出題図 */
+  header {
+    display: flex; align-items: center; justify-content: center;
+    gap: clamp(1.25rem, 6vw, 3rem); padding: 1.4rem 0 1.75rem;
+  }
+  .diagram { flex: 0 0 14.25rem }
+  .diagram img { display: block; width: 100%; height: auto }
+  .byline { font: 600 1.14rem/1.55 var(--mincho) }
+  .date { color: var(--note); font-size: .875rem; margin-top: .16rem }
+  .download { display: inline-flex; align-items: center; gap: .38em; margin-top: 1.28rem; font-size: .9rem }
+  .download svg { width: 1.18em; height: 1.18em; flex: none }
+
+  /* 棋譜再生 */
+  #player { border-top: 1px solid var(--line); padding: 1.25rem 0 1.6rem }
+  .viewer { margin: auto; width: min(100%, 25rem); scroll-margin: 1rem }
+  .viewer:focus { outline: none }
+  .hand { display: flex; gap: .8em; align-items: center; min-height: 2.12rem; font-size: .9rem }
+  .hand span, .hand b { white-space: nowrap }
+  .hand span { font-weight: 500; letter-spacing: .04em; color: var(--note) }
+  .hand b { font: 600 1.07rem/1.5 var(--mincho); letter-spacing: .08em }
+  .hand .name { white-space: nowrap; margin-left: auto; font-size: .83rem; letter-spacing: .02em }
+  .hand #result { margin-left: auto; font-size: .9rem; color: #913820; font-weight: 600 }
+  #board { width: 100%; display: block; user-select: none; font-family: var(--mincho); text-anchor: middle }
+  #coords { fill: #4c361c; font-size: 15px; font-weight: 600 }
+  #pieces { fill: #21160d; font-size: 26px; font-weight: 700 }
+  #pieces .promoted { fill: #9b251a }
+  .readout {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+    gap: .1rem .7rem; margin: .28rem 0 .42rem;
+  }
+  select {
+    height: 2.3rem; min-width: 0; width: 100%; font-size: 1rem;
+    padding: 0 .35rem; border: 1px solid #b9c1c4; background: #fff; border-radius: 3px;
+  }
+  input[type="range"] { grid-row: 2; grid-column: 1 / -1; width: 100%; height: 1.8rem; accent-color: var(--blue) }
+  .count { font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--note); white-space: nowrap }
+  .controls { display: grid; grid-template-columns: 1fr 1fr 2fr 1fr 1fr; gap: .36rem }
+  .controls button {
+    display: flex; align-items: center; justify-content: center; min-width: 0;
+    padding: 0; border: 1px solid #b9c1c4; border-radius: 4px;
+    min-height: 2.7rem; background: #fafbfb; color: #293d49;
+  }
+  .controls svg { width: 1.2em; height: 1.2em; fill: currentColor }
+  .controls #play { color: #fff; background: var(--blue); border-color: var(--blue); gap: .3em; font-weight: 500 }
+  .controls #play svg { width: 1em }
+  .controls button:disabled { opacity: .4; cursor: default }
+  .controls button:enabled:active { transform: translateY(1px) }
+  @media (hover: hover) {
+    .controls button:enabled:hover { background: #e8f0f3; border-color: var(--blue) }
+    .controls #play:hover { background: #123c54 }
+  }
+  /* 作意手順と解説 */
+  article { line-height: 1.95; overflow-wrap: anywhere }
+  article p { margin: 1.1rem 0 }
+  .score {
+    display: grid; grid-template-columns: repeat(8, 1fr); row-gap: .1em;
+    font: 600 1rem/2 var(--mincho); margin: 0 0 1.4rem;
+    padding: .75em 1em; background: #f7f7f2;
+  }
+  .score span { white-space: nowrap }
+  .score span:last-child { grid-column: 1 / -1 }
+  .score a { color: inherit; text-decoration: none }
+  .score a[aria-current] { color: var(--blue); text-decoration: underline }
+  .score a:hover, .score a:focus-visible { color: #8e3415; text-decoration: underline }
+  .notes { margin: 0; padding: 0; list-style: none }
+  .notes li { margin: .35em 0 }
+  .notes li:last-child { margin-top: .9em }
+  article .notes-intro { margin-bottom: .6rem }
+  @media (max-width: 35.5rem) {
+    .score { grid-template-columns: repeat(4, 1fr) }
+  }
+  @media (max-width: 32rem) {
+    main { width: calc(100% - 1.5rem) }
+    .intro { padding-top: 1rem }
+    header { gap: 1rem; padding: 1.15rem 0 1.35rem }
+    .diagram { flex-basis: 48% }
+    .byline { font-size: 1.05rem }
+    .date { margin-top: .15rem; font-size: .82rem }
+    .date time { display: block }
+    .download { margin-top: .7rem; font-size: .81rem; gap: .25em }
+    #player { padding: .86rem 0 1.3rem }
+    .readout { column-gap: .5rem }
+    .controls { gap: .28rem }
+    .controls button { min-height: 2.8rem }
+    .score { padding: .6em .7em; font-size: .95rem }
+  }
+  @media (max-width: 26rem) {
+    .hand .name { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+    .hand { gap: .62em }
+    .hand b { font-size: min(4.5vw, 1.07rem); letter-spacing: .05em }
+  }
+  @media (max-width: 21rem) {
+    header { gap: .7rem }
+    .download { font-size: .76rem }
+    .score { font-size: .9rem }
+  }
+  @media print {
+    main { width: 100%; max-width: none; margin: 0 }
+    #player, .download, noscript { display: none }
+    .score { grid-template-columns: repeat(8, 1fr); padding: .5em 0; font-size: .95rem }
+    header, .score, .notes li { break-inside: avoid }
+    a, .score a[aria-current] { color: inherit; text-decoration: none }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="intro">7 手目以降は既存作（<span class="keep">橋本守正</span>、<span class="keep">1964 年 3 月</span>、<span class="keep">詰パラ</span>）に合流するのでオリジナルの裸玉とは呼べませんが、１つの発見ではあると思うので記録に残します。</p>
+
+  <header>
+    <a class="diagram" href="initial.svg" aria-label="初形図を拡大">
+      <img src="initial.svg" width="238" height="242" alt="初形図。玉方は１六玉。攻方の持駒は角二、金三、銀二、歩四。玉方の持駒は残り全部。">
+    </a>
+    <div>
+      <h1 class="byline">園城寺怜</h1>
+      <p class="date">発表日 <time datetime="2026-12-26">2026年12月26日</time></p>
+      <a class="download" href="33.kif" download="33.kif">
+        <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v10m-4-4 4 4 4-4M3 12v5h14v-5"/></svg>
+        棋譜（KIF形式）
+      </a>
+    </div>
+  </header>
+
+  <section id="player" aria-labelledby="player-title" hidden>
+    <div class="viewer" tabindex="-1">
+      <div class="hand">
+        <span>△ 玉方</span><b id="white"></b><h2 class="name" id="player-title">棋譜再生</h2>
+      </div>
+      <svg id="board" viewBox="0 0 412 439" role="img" aria-label="将棋盤">
+        <defs>
+          <linearGradient id="wood" x2="1" y2="0.45">
+            <stop stop-color="#f5d59a"/><stop offset="1" stop-color="#ecc185"/>
+          </linearGradient>
+          <linearGradient id="ivory" x2="0.2" y2="1">
+            <stop stop-color="#fff2cb"/><stop offset="1" stop-color="#ffe3a8"/>
+          </linearGradient>
+          <path id="piece" d="M0-20 13.7-14.8 17.2 18.5H-17.2L-13.7-14.8Z"
+                fill="url(#ivory)" stroke="#563b1e" stroke-width="1.15" stroke-linejoin="round"/>
+        </defs>
+        <rect width="412" height="439" fill="url(#wood)"/>
+        <g id="coords"></g>
+        <rect id="origin" width="42" height="45" fill="#ffe9a1"/>
+        <rect id="target" width="42" height="45" fill="#f6a04b"/>
+        <g stroke="#5d4225" stroke-width="1.1" fill="none">
+          <rect x="10" y="24" width="378" height="405" stroke-width="1.8"/>
+          <path d="M52 24v405M94 24v405M136 24v405M178 24v405M220 24v405M262 24v405M304 24v405M346 24v405
+                   M10 69h378M10 114h378M10 159h378M10 204h378M10 249h378M10 294h378M10 339h378M10 384h378"/>
+        </g>
+        <g fill="#442e19">
+          <circle cx="136" cy="159" r="2.65"/><circle cx="262" cy="159" r="2.65"/>
+          <circle cx="136" cy="294" r="2.65"/><circle cx="262" cy="294" r="2.65"/>
+        </g>
+        <g id="pieces"></g>
+      </svg>
+      <div class="hand">
+        <span>▲ 攻方</span><b id="black"></b><strong id="result"></strong>
+      </div>
+      <div class="readout">
+        <select id="move" aria-label="指し手を選んで移動"></select>
+        <span class="count" id="count"></span>
+        <input id="slider" type="range" min="0" max="33" value="0" aria-label="手数">
+        <span class="sr" id="announce" role="status" aria-atomic="true"></span>
+      </div>
+      <div class="controls" role="group" aria-label="棋譜の操作">
+        <button id="start" type="button" aria-label="最初へ" title="最初へ（Home）">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h2v14H3zM16 3 6 10l10 7z"/></svg>
+        </button>
+        <button id="prev" type="button" aria-label="１手戻る" title="１手戻る（←）">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15 3 5 10l10 7z"/></svg>
+        </button>
+        <button id="play" type="button">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path id="play-icon" d="M4 2 17 10 4 18z"/></svg>
+          <span id="play-text">再生</span>
+        </button>
+        <button id="next" type="button" aria-label="１手進む" title="１手進む（→）">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3l10 7-10 7z"/></svg>
+        </button>
+        <button id="end" type="button" aria-label="最後へ" title="最後へ（End）">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 3h-2v14h2zM4 3l10 7-10 7z"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+  <noscript><p>棋譜の再生には JavaScript を有効にしてください。作意手順は下記のとおりです。</p></noscript>
+
+  <article aria-label="作意手順と解説">
+    <p class="score" aria-label="作意手順">
+      <span><a href="#player" data-ply="1">17 歩</a>,</span>
+      <span><a href="#player" data-ply="2">同玉</a>,</span>
+      <span><a href="#player" data-ply="3">18 歩</a>,</span>
+      <span><a href="#player" data-ply="4">同玉</a>,</span>
+      <span><a href="#player" data-ply="5">19 歩</a>,</span>
+      <span><a href="#player" data-ply="6">同玉</a>,</span>
+      <span><a href="#player" data-ply="7">37 角</a>,</span>
+      <span><a href="#player" data-ply="8">28 金合</a>,</span>
+      <span><a href="#player" data-ply="9">29 金</a>,</span>
+      <span><a href="#player" data-ply="10">同玉</a>,</span>
+      <span><a href="#player" data-ply="11">39 金</a>,</span>
+      <span><a href="#player" data-ply="12">同玉</a>,</span>
+      <span><a href="#player" data-ply="13">93 角</a>,</span>
+      <span><a href="#player" data-ply="14">29 玉</a>,</span>
+      <span><a href="#player" data-ply="15">39 金</a>,</span>
+      <span><a href="#player" data-ply="16">同金</a>,</span>
+      <span><a href="#player" data-ply="17">同角成</a>,</span>
+      <span><a href="#player" data-ply="18">同玉</a>,</span>
+      <span><a href="#player" data-ply="19">28 銀</a>,</span>
+      <span><a href="#player" data-ply="20">49 玉</a>,</span>
+      <span><a href="#player" data-ply="21">59 金</a>,</span>
+      <span><a href="#player" data-ply="22">38 玉</a>,</span>
+      <span><a href="#player" data-ply="23">48 金</a>,</span>
+      <span><a href="#player" data-ply="24">29 玉</a>,</span>
+      <span><a href="#player" data-ply="25">38 銀</a>,</span>
+      <span><a href="#player" data-ply="26">18 玉</a>,</span>
+      <span><a href="#player" data-ply="27">27 銀直</a>,</span>
+      <span><a href="#player" data-ply="28">17 玉</a>,</span>
+      <span><a href="#player" data-ply="29">26 角</a>,</span>
+      <span><a href="#player" data-ply="30">28 玉</a>,</span>
+      <span><a href="#player" data-ply="31">29 歩</a>,</span>
+      <span><a href="#player" data-ply="32">19 玉</a>,</span>
+      <span><a href="#player" data-ply="33">37 角</a>　迄 33 手。</span>
+    </p>
+
+    <p>4 手目の局面は <span class="keep">18 玉型</span>の裸玉となっています。<span class="keep">18 玉型</span>裸玉はかつて<span class="keep">小山謙二氏</span>によるコンピュータを用いた全検がなされていましたが、<span class="keep">小山氏</span>のリストから<span class="keep">角２金３銀２歩２</span>が漏れていることが今回明らかになりました。これは予想ですが、<span class="keep">19 歩</span>に <span class="keep">27 玉</span>の変化が極めて難解で当時の技術では詰ませることが出来なかった可能性が高いです。</p>
+
+    <p class="notes-intro">詳細な変化紛れについては、後日公開予定の、パワーアップした <a href="https://github.com/NyaanNyaan/Toki/tree/master">Toki</a> による検討結果をお読みください。ここでは主要な変化のみ記します。</p>
+    <ul class="notes">
+      <li>初手 <span class="keep">38 角</span>は <span class="keep">27 銀合</span>で、以下 <span class="keep">17 歩</span>, <span class="keep">26 玉</span>, <span class="keep">15 角</span>と王手が続くが逃れ。</li>
+      <li>初手 <span class="keep">34 角</span>や <span class="keep">43 角</span>は <span class="keep">25 銀合</span>で逃れ。</li>
+      <li>2 手目 <span class="keep">25 玉</span>は <span class="keep">47 角</span>で、<span class="keep">26 玉</span>は <span class="keep">44 角</span>で、<span class="keep">27 玉</span>は <span class="keep">16 角</span>で早詰。</li>
+      <li>3 手目 <span class="keep">53 角</span>は <span class="keep">26 銀合</span>で逃れ。</li>
+      <li>4 手目 <span class="keep">26 玉</span>は <span class="keep">48 角</span>、<span class="keep">37 飛</span>、同角以下早詰。</li>
+      <li>5 手目 <span class="keep">63 角</span>は <span class="keep">27 銀合</span>で逃れ。</li>
+      <li>6 手目 <span class="keep">27 玉</span>は <span class="keep">28 歩</span>, <span class="keep">36 玉</span>, <span class="keep">27 角</span>, <span class="keep">47 玉</span>, <span class="keep">48 銀</span>以下早詰。</li>
+      <li>7 手目以降は既存の裸玉に合流するため省略。</li>
+    </ul>
+  </article>
+</main>
+
+<script id="kif" type="application/octet-stream">
+I0tJRiB2ZXJzaW9uPTIuMCBlbmNvZGluZz1TaGlmdF9KSVMNCozjjuiCzI6di+6BRpTyk/Egi+Agi+KT8SCMao5sII2BjmwgleCPXI5s
+DQogIIJYIIJXIIJWIIJVIIJUIIJTIIJSIIJRIIJQDQorLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tKw0KfCCBRSCBRSCBRSCBRSCB
+RSCBRSCBRSCBRSCBRXyI6g0KfCCBRSCBRSCBRSCBRSCBRSCBRSCBRSCBRSCBRXyT8Q0KfCCBRSCBRSCBRSCBRSCBRSCBRSCBRSCBRSCB
+RXyOTw0KfCCBRSCBRSCBRSCBRSCBRSCBRSCBRSCBRSCBRXyObA0KfCCBRSCBRSCBRSCBRSCBRSCBRSCBRSCBRSCBRXyM3A0KfCCBRSCB
+RSCBRSCBRSCBRSCBRSCBRSCBRXaLynyYWg0KfCCBRSCBRSCBRSCBRSCBRSCBRSCBRSCBRSCBRXyOtQ0KfCCBRSCBRSCBRSCBRSCBRSCB
+RSCBRSCBRSCBRXyUqg0KfCCBRSCBRSCBRSCBRSCBRSCBRSCBRSCBRSCBRXyL4w0KKy0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLSsN
+CpDmjuiCzI6di+6BRopwk/Egi+COTyCL4pPxIJXgjmwNCo7okJQtLS0tjneO6C0tLS0tLS0tLY/BlO+OnorULS0NCiAxIIJQjrWV4JHF
+DQogMiCCUI61i8ooMTYpDQogMyCCUJSqleCRxQ0KIDQgglCUqovKKDE3KQ0KIDUgglCL45XgkcUNCiA2IIJQi+OLyigxOCkNCiA3IIJS
+jrWKcJHFDQogOCCCUZSqi+CRxQ0KIDkgglGL44vgkcUNCiAxMCCCUYvji8ooMTkpDQogMTEgglKL44vgkcUNCiAxMiCCUovji8ooMjkp
+DQogMTMggliOT4pwkcUNCiAxNCCCUYvji8ooMzkpDQogMTUgglKL44vgkcUNCiAxNiCCUovji+AoMjgpDQogMTcgglKL44pwkKwoOTMp
+DQogMTggglKL44vKKDI5KQ0KIDE5IIJRlKqL4pHFDQogMjAgglOL44vKKDM5KQ0KIDIxIIJUi+OL4JHFDQogMjIgglKUqovKKDQ5KQ0K
+IDIzIIJTlKqL4Cg1OSkNCiAyNCCCUYvji8ooMzgpDQogMjUgglKUqovikcUNCiAyNiCCUJSqi8ooMjkpDQogMjcgglGOtYviKDI4KQ0K
+IDI4IIJQjrWLyigxOCkNCiAyOSCCUZhainAoMzcpDQogMzAgglGUqovKKDE3KQ0KIDMxIIJRi+OV4JHFDQogMzIgglCL44vKKDI4KQ0K
+IDMzIIJSjrWKcCgyNikNCg==
+</script>
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const viewer = document.querySelector(".viewer");
+  const selector = $("move"), slider = $("slider");
+  const score = [...document.querySelectorAll(".score a")];
+
+  // 配布する KIF をそのまま埋め込み、ローカルでも通信なしで再生する。
+  const encoded = $("kif").textContent.replace(/\s/g, "");
+  if (location.protocol === "file:") {
+    document.querySelector(".download").href = "data:application/octet-stream;base64," + encoded;
+  }
+  const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+  const record = new TextDecoder("shift_jis").decode(bytes).split(/\r?\n/);
+  const digits = "０１２３４５６７８９";
+  const ranks = "〇一二三四五六七八九";
+  const counts = ["", "", "二", "三", "四", "五", "六", "七", "八", "九", "十",
+    "十一", "十二", "十三", "十四", "十五", "十六", "十七", "十八"];
+  function initialHand(owner) {
+    const line = record.find(s => s.startsWith(owner + "の持駒："));
+    return line.split("：")[1].trim().split(/\s+/).map(token =>
+      token[0].repeat(token.length > 1 ? counts.indexOf(token.slice(1)) : 1)
+    ).join("");
+  }
+  const initial = {
+    board: {}, hands: [initialHand("先手"), initialHand("後手")], label: "初期局面"
+  };
+  record.filter(s => s.startsWith("|")).forEach((row, i) => {
+    for (let f = 9; f >= 1; f--) {
+      const start = 1 + 2 * (9 - f);
+      const piece = row.slice(start, start + 2);
+      if (piece[1] !== "・") initial.board[f * 10 + i + 1] = piece;
+    }
+  });
+
+  // 盤面は KIF の移動元・移動先で再現する。表示には移動元や自明な「打」を付けない。
+  const states = [initial];
+  const moves = record.filter(s => /^ *\d+ /.test(s)).map(s => s.trim().split(/ +/)[1]);
+  const squareName = n => digits[Math.floor(n / 10)] + digits[n % 10];
+  for (const kif of moves) {
+    const ply = states.length;
+    const side = (ply - 1) % 2;
+    const last = states[ply - 1];
+    const board = { ...last.board }, hands = last.hands.slice();
+    const from = kif.endsWith("打") ? null : Number(kif.slice(-3, -1));
+    const to = digits.indexOf(kif[0]) * 10 + ranks.indexOf(kif[1]);
+    if (board[to]) hands[side] += board[to][1] === "馬" ? "角" : board[to][1];
+    if (from) delete board[from];
+    else hands[side] = hands[side].replace(kif[2], "");
+    const action = kif.slice(2).replace(/(?:\(\d{2}\)|打)$/, "");
+    board[to] = (side ? "v" : " ") + (action === "角成" ? "馬" : action);
+    // 27手目は２八と３八の両方の銀が２七へ動ける。
+    const direction = from === 28 && to === 27 && last.board[38] === " 銀" ? "直" : "";
+    const label = (side ? "△" : "▲") + (to === last.to ? "同" : squareName(to)) + action + direction;
+    states.push({ board, hands, from, to, label });
+  }
+  const end = states.length - 1;
+  slider.max = end;
+  selector.replaceChildren(...states.map((pos, i) =>
+    new Option(i ? i + "　" + pos.label : pos.label, i)
+  ));
+
+  // 盤は一度だけ描き、着手ごとに駒と直前の着手位置を更新する。
+  const cells = new Map();
+  const x = n => 10 + (9-Math.floor(n/10))*42;
+  const y = n => 24 + (n%10-1)*45;
+  function svg(parent, tag, attrs, text = "") {
+    const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [k,v] of Object.entries(attrs)) el.setAttribute(k, v);
+    if (text) el.textContent = text;
+    parent.append(el);
+    return el;
+  }
+  for (let i = 1; i <= 9; i++) {
+    svg($("coords"), "text", { x: x(i*10)+21, y: 17 }, digits[i]);
+    svg($("coords"), "text", { x: 400, y: y(i)+28 }, ranks[i]);
+    for (let j = 1; j <= 9; j++) {
+      const n = i*10+j;
+      const cell = svg($("pieces"), "g", {
+        "data-square": n, transform: "translate(" + (x(n)+21) + " " + (y(n)+22.5) + ")"
+      });
+      const piece = svg(cell, "g", {});
+      svg(piece, "use", { href: "#piece" });
+      const glyph = svg(piece, "text", { y: 10.6 });
+      cells.set(n, { piece, glyph });
+    }
+  }
+  function hand(pieces) {
+    let text = "";
+    for (const p of "飛角金銀桂香歩") {
+      const count = pieces.split(p).length - 1;
+      if (count) text += p + counts[count];
+    }
+    return text || "なし";
+  }
+  function highlight(el, n) {
+    el.style.display = n ? "" : "none";
+    if (n) {
+      el.setAttribute("x", x(n));
+      el.setAttribute("y", y(n));
+    }
+  }
+
+  let index = 0, timer = null;
+  function draw(i) {
+    if (index) score[index - 1].removeAttribute("aria-current");
+    index = Math.min(end, Math.max(0, i));
+    if (index) score[index - 1].setAttribute("aria-current", "step");
+    const pos = states[index];
+    const description = [[], []];
+    for (const [n, cell] of cells) {
+      const value = pos.board[n];
+      if (value) {
+        const [owner, glyph] = value;
+        description[Number(owner === "v")].push(squareName(n) + glyph);
+        cell.piece.setAttribute("transform", owner === "v" ? "rotate(180)" : "rotate(0)");
+        cell.glyph.classList.toggle("promoted", glyph === "馬");
+        cell.glyph.textContent = glyph;
+      }
+      cell.piece.style.display = value ? "" : "none";
+    }
+    highlight($("origin"), pos.from);
+    highlight($("target"), pos.to);
+    $("board").setAttribute("aria-label", "攻方　" + (description[0].join("、") || "盤上の駒なし") + "。玉方　" + description[1].join("、"));
+    $("black").textContent = hand(pos.hands[0]);
+    $("white").textContent = hand(pos.hands[1]);
+    $("result").textContent = index === end ? "詰み" : "";
+    selector.selectedIndex = index;
+    slider.value = index;
+    $("count").textContent = index + " / " + end + "手";
+    const msg = (index ? index + "手目 " : "") + pos.label + " " + $("result").textContent;
+    slider.setAttribute("aria-valuetext", msg);
+    $("announce").textContent = msg;
+    $("start").disabled = $("prev").disabled = index === 0;
+    $("next").disabled = $("end").disabled = index === end;
+  }
+
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+    $("play-text").textContent = "再生";
+    $("play-icon").setAttribute("d", "M4 2 17 10 4 18z");
+  }
+  function seek(i) {
+    stop();
+    draw(i);
+  }
+  $("start").onclick = () => seek(0);
+  $("prev").onclick = () => seek(index - 1);
+  $("next").onclick = () => seek(index + 1);
+  $("end").onclick = () => seek(end);
+  selector.onchange = () => seek(selector.selectedIndex);
+  slider.oninput = () => seek(slider.valueAsNumber);
+  $("play").onclick = () => {
+    if (timer !== null) return stop();
+    if (index === end) draw(0);
+    $("play-text").textContent = "停止";
+    $("play-icon").setAttribute("d", "M4 2h4v16H4zM12 2h4v16h-4z");
+    timer = setInterval(() => {
+      draw(index + 1);
+      if (index === end) stop();
+    }, 900);
+  };
+  document.addEventListener("visibilitychange", () => { if (document.hidden) stop() });
+  document.addEventListener("keydown", e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest("select,input,a")) return;
+    const step = e.shiftKey ? 10 : 1;
+    if (e.key === "ArrowLeft") seek(index - step);
+    else if (e.key === "ArrowRight") seek(index + step);
+    else if (viewer.contains(e.target) && e.key === "Home") seek(0);
+    else if (viewer.contains(e.target) && e.key === "End") seek(end);
+    else return;
+    e.preventDefault();
+  });
+  for (const link of score) {
+    link.addEventListener("click", e => {
+      e.preventDefault();
+      seek(Number(link.dataset.ply));
+      viewer.focus({ preventScroll: true });
+      viewer.scrollIntoView({ block: "center" });
+    });
+  }
+  draw(0);
+  $("player").hidden = false;
+})();
+</script>
+</body>
+</html>
